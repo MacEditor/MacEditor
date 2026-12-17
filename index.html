@@ -1,591 +1,690 @@
-<!DOCTYPE html>
-<html lang="ko">
+
+<!doctype html>
+<html lang="ko-KR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>정부, 오늘(16일) '전국민 의무 뜨개질 프로젝트' 전격 출범… "1인 1목도리 시대 연다"</title>
+	<meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="Description" content="이달의 책">
+    <meta name="Author" content="이달의 책">
+    <meta name="Keywords" content="이달의 책">
+    <meta name="format-detection" content="telephone=no">
+    <!-- SNS Share -->
+    <link rel="icon" href="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/extend/design/assets/images/common/favicon.png">
+    <title>이달의 책 &#8211; Book of the Months</title>
+<meta name='robots' content='max-image-preview:large' />
+<script src='https://lib.pusan.ac.kr/wp-content/themes/pnul2022/extend/design/assets/js/jquery-3.4.1.min.js?ver=3.4.1' id='jquery-core-js'></script>
 <style>
-  /* 기본 초기화 및 폰트 설정 */
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', Dotum, '돋움', sans-serif;
-    color: #222;
-    background-color: #fff;
-    line-height: 1.6;
-    letter-spacing: -0.03em;
-  }
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-  ul, li {
-    list-style: none;
-  }
-
-  /* 전체 레이아웃 컨테이너 */
-  .page-wrapper {
-    position: relative;
-    width: 1100px;
-    margin: 0 auto;
-    padding: 25px 0 80px;
-  }
-
-  /* 상단 섹션 타이틀 및 경로 (서울 / 홈 > 경기) */
-  .p_tit_wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #222;
-    margin-bottom: 28px;
-  }
-  .p_tit {
-    font-size: 24px;
-    font-weight: 700;
-    color: #111;
-    line-height: 1.2;
-  }
-  .path_nav {
-    display: flex;
-    align-items: center;
-    font-size: 12px;
-    color: #777;
-  }
-  .path_nav li + li::before {
-    content: '>';
-    margin: 0 6px;
-    color: #bbb;
-    font-size: 11px;
-  }
-
-  /* 기사 헤더 (제목 + 메타정보 + 유틸버튼) */
-  .art_top {
-    border-bottom: 1px solid #e2e2e2;
-    padding-bottom: 18px;
-    margin-bottom: 30px;
-  }
-  .art_top h1 {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.38;
-    color: #111;
-    margin-bottom: 20px;
-    word-break: keep-all;
-  }
-  .art_info_box {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .art_info {
-    display: flex;
-    align-items: center;
-    font-size: 13px;
-    color: #666;
-  }
-  .art_info li + li::before {
-    content: '|';
-    margin: 0 10px;
-    color: #ddd;
-  }
-
-  /* 우측 상단 유틸리티 버튼 */
-  .util {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .util li button,
-  .util li a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border: 1px solid #dcdcdc;
-    background: #fff;
-    color: #555;
-    font-size: 13px;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: background 0.15s;
-  }
-  .util li button:hover,
-  .util li a:hover {
-    background: #f5f5f5;
-  }
-
-  /* 2단 본문 + 사이드바 영역 */
-  .column-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  /* 좌측 기사 본문 영역 */
-  .main-article-col {
-    width: 750px;
-  }
-
-  /* 본문 이미지 및 캡션 */
-  .imgframe {
-    width: 100%;
-    margin-bottom: 28px;
-    text-align: center;
-  }
-  .img-placeholder {
-    width: 741px;
-    height: 909px;
-    background-color: #f9f9f9;
-    border: 1px solid #e5e5e5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #888;
-    font-size: 13px;
-    margin: 0 auto;
-    overflow: hidden;
-  }
-  .img-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .imgcaption2 {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #666;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  /* 기사 텍스트 영역 */
-  #news_body_area {
-    font-size: 17px;
-    line-height: 1.85;
-    color: #222;
-    word-break: keep-all;
-  }
-  #news_body_area p {
-    margin-bottom: 24px;
-  }
-  .lead-summary {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #222;
-    margin-bottom: 28px;
-  }
-
-  /* 기자의 전체기사 보기 */
-  .art_more {
-    text-align: right;
-    margin-top: 40px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #e5e5e5;
-    font-size: 13px;
-    color: #444;
-  }
-  .art_more a:hover {
-    text-decoration: underline;
-  }
-
-  /* 하단 SNS 공유 버튼 및 카피라이트 */
-  .article-footer-share {
-    padding-top: 22px;
-  }
-  .btn_share {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .btn_share li a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-  }
-  .bs-fb { background-color: #3b5998; font-family: Georgia, serif; font-size: 18px !important; }
-  .bs-x  { background-color: #111111; font-size: 16px !important; }
-  .bs-kt { background-color: #fae100; color: #3c1e1e !important; font-size: 10px !important; }
-  .bs-nb { background-color: #03c75a; font-size: 11px !important; }
-  .bs-nc { background-color: #03c75a; font-size: 15px !important; }
-  .bs-bd { background-color: #21c531; font-size: 16px !important; }
-
-  .copyright {
-    font-size: 12px;
-    color: #888;
-  }
-
-  /* 우측 사이드바 영역 */
-  .aside_box {
-    width: 300px;
-  }
-  .tit_set {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #222;
-    margin-bottom: 14px;
-  }
-  .tit_set h2 {
-    font-size: 17px;
-    font-weight: 700;
-    color: #111;
-  }
-  .btn_more_txt {
-    font-size: 12px;
-    color: #888;
-  }
-
-  /* 뉴스랭킹 리스트 */
-  .art_list li {
-    margin-bottom: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-  .art_list li:last-child {
-    border-bottom: none;
-  }
-  .art_list li a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .art_list li a:hover h3 {
-    text-decoration: underline;
-  }
-  .rank {
-    font-style: italic;
-    font-weight: 800;
-    font-size: 18px;
-    color: #444;
-    width: 22px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-  .thumb {
-    width: 80px;
-    height: 53px;
-    background-color: #e9ecef;
-    flex-shrink: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: #888;
-  }
-  .thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .txt_box h3 {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.4;
-    color: #333;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* 사이드바 하단 배너 스타일 */
-  .side-banner {
-    margin-top: 20px;
-    border: 1px solid #e0e0e0;
-    overflow: hidden;
-  }
-  .citizen-banner {
-    background: linear-gradient(135deg, #1aa3e8 0%, #0b7ec2 100%);
-    color: #fff;
-    padding: 20px 16px;
-    text-align: center;
-    position: relative;
-  }
-  .citizen-banner .tel {
-    display: inline-block;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 12px;
-    margin-bottom: 8px;
-  }
-  .citizen-banner .sub {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .citizen-banner .highlight {
-    display: inline-block;
-    background: #ffe600;
-    color: #111;
-    font-size: 26px;
-    font-weight: 900;
-    padding: 2px 14px;
-    transform: rotate(-3deg);
-    margin: 6px 0;
-    box-shadow: 2px 3px 0 rgba(0,0,0,0.15);
-  }
-  .citizen-banner .recruit {
-    font-size: 22px;
-    font-weight: 900;
-    color: #062b49;
-    margin-top: 2px;
-  }
-
-  /* 우측 최외곽 플로팅 배너 & TOP 버튼 */
-  .floating-right-wing {
-    position: fixed;
-    right: 24px;
-    bottom: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    z-index: 100;
-  }
-  .btn-top {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background-color: #2684ff;
-    color: #fff;
-    border: none;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.1;
-  }
-  .btn-top:hover {
-    background-color: #156be0;
-  }
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
 </style>
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 18px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 24px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--extra-small: 16px;--wp--preset--font-size--normal: 20px;--wp--preset--font-size--extra-large: 40px;--wp--preset--font-size--huge: 96px;--wp--preset--font-size--gigantic: 144px;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+</style>
+<link rel='stylesheet' id='swiper-css'  href='https://lib.pusan.ac.kr/wp-content/plugins/authority-book/assets/css/swiper-bundle.min.css?ver=6.0.8' media='all' />
+<link rel='stylesheet' id='pnul-style-css'  href='css/pnul_style.css' media='all' />
+<link rel='stylesheet' id='base-style-css'  href='css/style.css' media='all' />
+<link rel='stylesheet' id='js_composer_front-css'  href='https://lib.pusan.ac.kr/wp-content/plugins/js_composer/assets/css/js_composer.min.css?ver=6.7.0' media='all' />
+<link rel='stylesheet' id='kboard-editor-media-css'  href='https://lib.pusan.ac.kr/wp-content/plugins/kboard/template/css/editor_media.css?ver=6.2' media='all' />
+<meta name="generator" content="WordPress 6.0.8" />
+<meta name="generator" content="WPML ver:4.4.9 stt:1,29;" />
+<meta name="generator" content="Powered by WPBakery Page Builder - drag and drop page builder for WordPress."/>
+<style type="text/css" data-type="vc_custom-css">.footer-wrap {
+    margin-top: 0;
+}
+.main-notice-time-01 .vc_column-inner,
+.main-notice-time-02 .vc_column-inner,
+.main-notice-time-03 .vc_column-inner {
+    padding-top: 10px !important;
+}
+
+@media (max-width: 768px) {
+    .main-notice-time-01 .vc_column-inner,
+    .main-notice-time-02 .vc_column-inner,
+    .main-notice-time-03 .vc_column-inner {
+        padding-top: 20px !important;
+    }
+}</style>
+<style type="text/css" data-type="vc_shortcodes-custom-css">
+.vc_custom_1643349355524{margin-bottom: 0px !important;}.vc_custom_1642136452883{margin-bottom: 0px !important;padding-bottom: 30px !important;background-color: #f3f5f9 !important;}.vc_custom_1642035393955{padding-top: 0px !important;}.vc_custom_1641306029683{margin-top: 30px !important;margin-bottom: 60px !important;}.vc_custom_1641306045304{margin-bottom: 60px !important;}.vc_custom_1640871337693{margin-top: 0px !important;margin-bottom: 0px !important;padding-top: 0px !important;padding-bottom: 0px !important;}.vc_custom_1683683385755{margin-bottom: 0px !important;}.vc_custom_1640839063023{margin-bottom: 0px !important;}.vc_custom_1642136506586{padding-top: 0px !important;}.vc_custom_1641094181804{padding-top: 0px !important;}.vc_custom_1640871384617{padding-top: 0px !important;padding-bottom: 0px !important;}
+</style>
+<noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>
 </head>
-<body>
 
-<div class="page-wrapper">
-  <!-- 상단 섹션 타이틀 -->
-  <div class="p_tit_wrap">
-    <h2 class="p_tit">서울</h2>
-    <ul class="path_nav">
-      <li><a href="#">홈</a></li>
-      <li><a href="#">경기</a></li>
-    </ul>
-  </div>
-
-  <!-- 기사 헤더 -->
-  <div class="art_top">
-    <h1>정부, 오늘(16일) '전국민 의무 뜨개질 프로젝트' 전격 출범… "1인 1목도리 시대 연다"</h1>
-    <div class="art_info_box">
-      <ul class="art_info">
-        <li>성준모 기자 bagsa1717@naver.com</li>
-        <li>등록 2026.12.16 16:30:33</li>
-      </ul>
-      <ul class="util">
-        <li><a href="#" title="공유" onclick="alert('URL이 복사되었습니다.'); return false;">📤</a></li>
-        <li><a href="#" title="목록">☰</a></li>
-        <li><a href="#" title="메일">✉</a></li>
-        <li><a href="#" title="인쇄" onclick="window.print(); return false;">🖨</a></li>
-        <li><a href="#" title="스크랩">📑</a></li>
-        <li><button type="button" onclick="changeFontSize(1)" title="글씨크기 크게">+</button></li>
-        <li><button type="button" onclick="changeFontSize(-1)" title="글씨크기 작게">-</button></li>
-      </ul>
+<body class="home page-template-default page page-id-18657 wp-embed-responsive locale-ko_KR wpb-js-composer js-comp-ver-6.7.0 vc_responsive">
+    <!-- header -->
+    <header id="header" class="header-wrap">
+        <div class="header-inner">
+            <!-- header-contents -->
+            <div class="header-contents">
+                <div class="container">
+                    <div class="inner">
+                        <h1><a href="index.html" class="blog-1">이달의 책</a></h1>
+                        <!-- 상단 검색 -->
+                            <form id="header-search"
+                              method="get"
+                              action="#"
+                              class="header-search-wrap">
+                            <!-- 입력영역 -->
+                            <div class="search-input">
+                                <input type="text" name="query" placeholder="" value=""/>
+                                <input type="hidden" name="mod" value="list">
+                                <button type="submit" class="btn-header-search">검색</button>
+                            </div>
+                            <!-- //입력영역 -->
+                            <!-- pc 검색 소팅 -->
+                            <div class="header-search-sort">
+                                <label for="headerSearchSort1"><input type="radio" name="headerSearchSort" id="headerSearchSort1" value="#title" checked/><span class="txt">제목</span></label>
+                                <label for="headerSearchSort2"><input type="radio" name="headerSearchSort" id="headerSearchSort2" value="#author" /><span class="txt">작가</span></label>
+                                <label for="headerSearchSort3"><input type="radio" name="headerSearchSort" id="headerSearchSort3" value="#genre" /><span class="txt">장르</span></label>
+                                <label for="headerSearchSort4"><input type="radio" name="headerSearchSort" id="headerSearchSort4" value="#company" /><span class="txt">출판사</span></label>
+                            </div>
+                        </form>
+                        <!-- //상단 검색 -->
+                        <!-- pc 상단 글로벌 메뉴 -->
+                        <div class="header-global-wrap">
+                            <div class="header-global-list">
+                                <div class="list-cell"><a href="login.html" class="btn-global-menu-item btn-global-login">로그인</a></div>
+                                <!-- 커뮤니티 -->
+                                <div class="list-cell">
+                                    <div class="btn-global-community">커뮤니티</div>
+                                    <div class="header-modal-wrap">
+                                        <div class="header-modal-inner">
+                                            <div class="header-modal-body">
+                                                <div class="modal-menu-list">
+                                                    <div class="modal-menu-cell"><a href="board.html">공지사항</a></div>
+                                                    <div class="modal-menu-cell"><a href="board.html">게시판문의</a></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="header-global-banner display-none">
+                                <div class="swiper-container" id="header_hot_swiper">
+                                    <div class="swiper-wrapper"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- //pc 상단 글로벌 메뉴 -->
+                        <!-- 모바일 로그인 버튼 -->
+                        <a href="login.html" class="btn-mobile-login">로그인</a>
+                        <!-- //모바일 로그인 버튼 -->
+                    </div>
+                </div>
+            </div>
+            <!-- //header-contents -->
+            <!-- header-gnb -->
+            <div class="header-gnb-wrap">
+                <div class="container">
+                    <div class="inner">
+                        <div class="gnb-data">
+                            <div class="gnb-data-inner">
+                                <div class="sticky-logo"><a href="index.html"></a></div>
+                                <div class="sticky-title"><a href="#"></a></div>
+                                <ul id="menu-%eb%a9%94%ec%9d%b8%eb%a9%94%eb%89%b4" class="main-nav-list group"><li id="menu-item-8946" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-8946"><a href="bookList.html">도서목록</a>
+                                <ul class="sub-menu">
+                                    <li id="menu-item-9688" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9688"><a href="bookList.html">전체보기</a></li>
+                                </ul>
+                                </li>
+                                <li id="menu-item-25031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-25031"><a href="bookList.html">베스트 셀러</a>
+                                <ul class="sub-menu">
+                                    <li id="menu-item-18782" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18782"><a href="bookList.html">인기도서</a></li>
+                                    <li id="menu-item-18781" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18781"><a href="bookList.html">신착도서</a></li>
+                                </ul>
+                                </li>
+                                <li id="menu-item-6811" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6811"><a href="#">커뮤니티</a>
+                                <ul class="sub-menu">
+                                    <li id="menu-item-20043" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20043"><a href="board.html">공지사항</a></li>
+                                    <li id="menu-item-25133" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25133"><a href="board.html">일반공지</a></li>
+                                    <li id="menu-item-24729" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24729"><a href="board.html">소통마당</a></li>
+                                </ul>
+                                </li>
+                                </ul>                           
+                            </div>
+                            </div>
+                        <button type="button" class="btn-all-menu btn-all-menu-toggle">전체메뉴 열기</button>
+                    </div>
+                </div>
+            </div>
+            <!-- //header-gnb -->
+        </div>
+    </header>
+    <!-- //header -->
+    <!-- sitemap -->
+    <div class="sitemap-modal-wrap">
+        <!-- mobile 유저 정보 -->
+        <div class="sitemap-user-wrap">
+            <!-- 로그인 전 -->
+            <div class="user-thumb"></div>
+            <a href="login.html" class="btn-login">로그인하세요</a>
+        </div>
+        <!-- //mobile 유저 정보 -->
+        <div class="sitemap-menu-wrap">
+            <div class="container">
+                <div class="inner">
+                    <h2>이달의 책</h2>
+                    <div class="sitemap-menu-list">
+                        <ul id="menu-%eb%a9%94%ec%9d%b8%eb%a9%94%eb%89%b4" class="main-nav-list group">
+                            <li id="menu-item-8946" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-8946"><a href="https://lib.pusan.ac.kr/resource/">도서목록</a>
+                             <ul class="sub-menu">
+                        <li id="menu-item-9688" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9688"><a href="bookList.html">전체보기</a></li>
+                            </ul>
+                            </li>
+<li id="menu-item-25031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-25031"><a href="bookList.html">베스트 셀러</a>
+<ul class="sub-menu">
+	<li id="menu-item-18782" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18782"><a href="bookList.html">인기도서</a></li>
+	<li id="menu-item-18781" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18781"><a href="bookList.html">신착도서</a></li>
+</ul>
+</li>
+<li id="menu-item-6811" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6811"><a href="board.html">커뮤니티</a>
+<ul class="sub-menu">
+	<li id="menu-item-20043" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20043"><a href="board.html">공지사항</a></li>
+	<li id="menu-item-25133" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25133"><a href="board.html">일반공지</a></li>
+	<li id="menu-item-24729" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24729"><a href="board.html">소통마당</a></li>
+</ul>
+</li>
+                        </ul>                    
+                    </div>
+                    <button type="button" class="btn-sitemap-close btn-all-menu-toggle"><span class="material-icons">clear</span></button>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
+    <!-- //sitemap -->
+<!-- container -->
+<section id="post-18657" class="entry-content post-18657 page type-page status-publish hentry">
+    <div class="container">
 
-  <!-- 본문 + 우측 사이드바 -->
-  <div class="column-wrap">
-    <!-- 좌측 기사 본문 -->
-    <div class="main-article-col">
-      <!-- 기사 사진 및 캡션 -->
-      <div class="imgframe">
-        <div class="img-placeholder">
-			  <!-- 실제 이미지 파일을 사용하려면 아래 img 태그의 src 경로를 수정하세요 -->
-			  <!-- <img src="img.jpg" alt="뇌튼튼 뜨개교실 기념촬영"> -->
-			<span>
-			<img src="img.jpg" width="741" height="329" alt="">
-			</span>
-        </div>
-        <div class="imgcaption2">
-          ▲ ‘5만4천끼를 먹어도 이쁜 여자‘ 뜨개질을 너무 잘하는 관계자가 올해 활동을 마무리하며 사진을 찍고있다
-        </div>
-      </div>
 
-      <!-- 기사 본문 내용 -->
-      <div id="news_body_area">
-        <div class="lead-summary">
-          만 19세 이상 전 국민 대상 연간 2개 이상 수공예 편물 제출 의무화<br>
-          디지털 디톡스·난방 에너지 절감·국산 섬유 산업 부흥 등 '일석삼조' 기대<br>
-          미이행 시 '뜨개질 기초 교양 교육' 이수… 온라인 커뮤니티선 "코 잡는 법부터 배워야 하나" 술렁
-        </div>
 
-        <p>
-			(서울=가상뉴스) 김수공 기자 = 정부가 디지털 중독 해소와 겨울철 난방 에너지 절감을 위해 전 국민이 참여하는 대규모 수공예 국가 프로젝트를 전격 시행한다. 행정안전부와 문화체육관광부, 산업통상자원부는 16일 정부서울청사에서 합동 브리핑을 열고, 오늘부터 만 19세 이상 대한민국 국민이라면 누구나 의무적으로 참여해야 하는 'K-니팅(K-Knitting) 국민 편물 진흥 사업'을 공식 출범한다고 밝혔다. 이번 사업은 스마트폰과 디지털 기기 사용 급증에 따른 국민 정신건강 악화를 완화하고, 아날로그적 정서 함양 및 국내 섬유·방직 산업의 내수 활성화를 도모하기 위해 마련됐다. 정부가 발표한 세부 시행령에 따르면, 대상자인 전 국민은 내년 11월 말까지 1인당 최소 목도리 1개 또는 장갑 1켤레 분량의 뜨개질 완성품을 제작해 관할 읍·면·동 주민센터에 설치된 '국민 편물 수거함'에 제출해야 한다. 제출된 편물은 세탁 및 검수 과정을 거쳐 독거노인 등 에너지 취약계층의 방한용품으로 무상 보급되거나,<br> 공공기관의 겨울철 에너지 절약 캠페인 물품으로 활용될 예정이다. 정부는 국민들의 원활한 참여를 돕기 위해 오늘부터 전국 행정복지센터와 도서관, 온라인 공공 포털을 통해 초보자용 대바늘·코바늘 세트와 친환경 국산 털실 패키지를 무상 배부한다. 또한, 고령층이나 수공예가 익숙지 않은 시민들을 위해 지역별 '마을 뜨개질 명장'을 배치해 주 3회 무료 강습을 운영한다. 정해진 기한 내에 결과물을 제출하지 않거나 기준 규격에 현저히 미달할 경우, 별도의 금전적 과태료 대신 다음 해 상반기 중 8시간의 '기초 편물 소양 교육'을 의무적으로 이수해야 한다. 다만, 손목 질환이나 시각·지체 장애 등으로 물리적 작업이 어려운 국민은 진단서 제출 시 면제 혜택을 받는다.<br>
-			소식이 전해지자 온·오프라인은 뜨거운 반응을 보이고 있다. 직장인 박모(32) 씨는 "퇴근 후 스마트폰만 보던 습관을 고칠 수 있을 것 같아 기대된다"며 "당장 오늘 점심시간에 동료들과 실 색깔을 고르러 갈 계획"이라고 말했다. 반면 대학생 이모(21) 씨는 "취지는 좋지만 기말고사 기간에 갑자기 겉뜨기와 안뜨기를 배우려니 막막하다"며 "유튜브 뜨개질 강의 조회수가 폭증할 것 같다"고 토로했다. 정부 관계자는 "처음에는 바늘을 잡는 것조차 어색하겠지만, 한 코 한 코 정성을 들이는 과정에서 국민 모두가 마음의 여유를 되찾길 바란다"며 "대한민국을 세계 최고의 '손뜨개 강국'으로 만들어 갈 이번 사업에 국민 여러분의 적극적인 동참을 부탁드린다"고 전했다.<br>
-			해당 사업에 참여하지않은 남녀는 징역 5만4천년에 처한다는 사실도 공표되었다
-        </p>
+        <div class="vc_row wpb_row vc_row-fluid main-top-wrap grid-layout-inner vc_custom_1643349355524"><div class="grid-layout-cell wpb_column vc_column_container vc_col-sm-8"><div class="vc_column-inner"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element  vc_custom_1683683385755" >
+		<div class="wpb_wrapper">
+			<div class="mps "><div class="mps-list event-slide"><div class="slider-wrap main-top-banner">
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                <a href="https://lib.pusan.ac.kr/re-modeling/" class="btn-main-top-banner-item">
+                    <img src="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/assets/images/lib-remodeling-2023.png" alt=""/>
+                </a>
+            </div>
 
-        <p>이 글을 끝까지 읽으셨다면 당신은 바보입니다</p>
-      </div>
-
-      <!-- 기자 전체기사 보기 -->
-      <div class="art_more">
-        <a href="#"><strong>성준모 기자</strong>의 전체기사 보기 →</a>
-      </div>
-
-      <!-- 하단 SNS 공유 버튼 및 카피라이트 -->
-      <div class="article-footer-share">
-        <ul class="btn_share">
-          <li><a href="#" class="bs-fb" title="페이스북">f</a></li>
-          <li><a href="#" class="bs-x" title="엑스">𝕏</a></li>
-          <li><a href="#" class="bs-kt" title="카카오톡">TALK</a></li>
-          <li><a href="#" class="bs-nb" title="네이버블로그">blog</a></li>
-          <li><a href="#" class="bs-nc" title="네이버카페">☕</a></li>
-          <li><a href="#" class="bs-bd" title="밴드">b</a></li>
-        </ul>
-        <p class="copyright">Copyright @정안뉴스 Corp. All rights reserved.</p>
-      </div>
+                                                                        <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=45208&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/05/배너-002.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=44436&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/03/2024효원인_웹배너_수정.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=45218&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/05/자산-88-8.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=44959&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/04/홈페이지-배너-3.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=44450&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/03/바라보다봄_배너최종.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=44069&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/04/신입생이용교육-배너-001-1.png" alt=""/>
+                            </a>
+                        </div>
+                                                                                <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=43979&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/03/띠지-모음-001-1.jpg" alt=""/>
+                            </a>
+                        </div>
+                                                                                                                    <div class="swiper-slide">
+                            <a href="https://lib.pusan.ac.kr/community/?pid=43234&ks=" class="btn-main-top-banner-item">
+                                <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/02/예스24-크레마클럽-배너.png" alt=""/>
+                            </a>
+                        </div>
+                                                        </div>
     </div>
-
-    <!-- 우측 사이드바 -->
-    <aside class="aside_box">
-      <div class="tit_set">
-        <h2>뉴스랭킹</h2>
-        <a href="#" class="btn_more_txt">더보기</a>
-      </div>
-
-      <ul class="art_list">
-        <li>
-          <a href="#">
-            <i class="rank">1</i>
-            <span class="thumb">
-			<img src="https://www.jungannews.com/data/cache/public/photos/20241148/art_17326031570887_efcb12_160x106_c0.jpg" width="80" height="53" alt="">
-			</span>
-            <div class="txt_box"><h3>[인물인터뷰] 베델리엄열방센터 최미지 목사를 만나다</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">2</i>
-            <span class="thumb">
-			<img src="https://www.jungannews.com/data/cache/public/photos/20250418/art_1745880899732_56ecef_160x106_c0.jpg" width="80" height="53" alt="">
-			</span>
-            <div class="txt_box"><h3>25년 미술교사에서 수제 악세사리 작가로, ‘통’의 새로운 시작 서문시장 통주얼리 통언니</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">3</i>
-            <span class="thumb">
-			<img src="https://www.jungannews.com/data/cache/public/photos/20251251/art_17661036894955_c7d0dd_160x106_c0.png" width="80" height="53" alt="">
-			</span>
-            <div class="txt_box"><h3>비트레이드엑스(BitradeX) 리스크 인가? 생존 조건인가? 장점과 단점</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">4</i>
-            <span class="thumb">
-			<img src="https://www.jungannews.com/data/cache/public/photos/20260831/art_17855605978538_9f0a87_160x106_c0.jpg" width="80" height="53" alt="">
-			</span>
-            <div class="txt_box"><h3>[대구 파크골프 강사 박인숙] 누구나 실력자가 될 수 있다! 건강한 삶을 바꾸는 최고의 평생운동</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">5</i>
-            <span class="thumb">
-			<img src="https://www.jungannews.com/data/cache/public/photos/20240311/art_17105026062898_235191_160x106_c0.png" width="80" height="53" alt="">
-			</span>
-            <div class="txt_box"><h3>[인물인터뷰]무엇이든 물어보살 257화 대안가정 이야기... 씨앗티움 공동체 유현진 대표를 만나다.</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">6</i>
-            <span class="thumb"><img src="https://www.jungannews.com/data/cache/public/photos/20240104/art_17058752732661_109af9_160x106_c0.jpg" width="80" height="53" alt=""></span>
-            <div class="txt_box"><h3>[인물인터뷰]695만뷰 영상의 주인공 '윤나무, 내가 대인기피증을 이겨낸 방법'</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">7</i>
-            <span class="thumb"><img src="https://www.jungannews.com/data/cache/public/photos/20250626/art_17507383894684_208d16_160x106_c0.png" width="80" height="53" alt=""></span>
-            <div class="txt_box"><h3>대구 달서구 상인동 맛집 "대구부산돼지국밥"의 역사</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">8</i>
-            <span class="thumb"><img src="https://www.jungannews.com/data/cache/public/photos/portnews/202411/20241120120225-74142_160x106_c0.jpg" width="80" height="53" alt=""></span>
-            <div class="txt_box"><h3>GTX-B노선 최대 수혜지, 마석역 바로 앞 ‘마석역 극동스타클래스 더 퍼스트’ 눈길</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">9</i>
-            <span class="thumb"><img src="https://www.jungannews.com/data/cache/public/photos/20240102/art_17049639474335_1f5484_160x106_c0.jpg" width="80" height="53" alt=""></span>
-            <div class="txt_box"><h3>[인물인터뷰]네트워크 마케팅 필독서! '성공으로 가는 징검다리' 저자 : 제임스 장(James Chang)</h3></div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="rank">10</i>
-            <span class="thumb"><img src="https://www.jungannews.com/data/cache/public/photos/20260520/art_17789900820681_494c30_160x106_c0.jpg" width="80" height="53" alt=""></span>
-            <div class="txt_box"><h3>[UFC Fight Night] 최두호, '코리안킬러'였던 다니엘 산토스 타격으로 잡으며 프로 3연승 이어가...</h3></div>
-          </a>
-        </li>
-      </ul>
-
-      <!-- 사이드바 하단 시민기자단 모집 배너 -->
-      <div class="side-banner">
-        <div class="citizen-banner">
-          <div class="tel">문자 : 010.5439.2218</div>
-          <div class="sub">"정안뉴스"</div>
-          <div class="highlight">시민기자단</div>
-          <div class="recruit">모집중!</div>
-        </div>
-      </div>
-    </aside>
-  </div>
+    <button type="button" class="btn-swiper-slider-prev btn-circle-white-prev"><span class="material-icons">chevron_left</span></button>
+    <button type="button" class="btn-swiper-slider-next btn-circle-white-next"><span class="material-icons">chevron_right</span></button>
+    <div class="swiper-pagination white"></div>
 </div>
 
-<!-- 우측 하단 TOP 버튼 -->
-<div class="floating-right-wing">
-  <button type="button" class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-    <span>▲</span>
-    <span>TOP</span>
-  </button>
+</div></div>
+
+		</div>
+	</div>
+</div></div></div><div class="grid-layout-cell wpb_column vc_column_container vc_col-sm-4"><div class="vc_column-inner"><div class="wpb_wrapper">			                <!-- 로그인 전 -->
+                <div class="main-login-before">
+                    <div class="inner">
+                        <div class="desc">나의 도서관 이용내역을 보고 싶다면?</div>
+                        <div class="btns"><a href="login.html" class="btn btn-round btn-outline-black btn-hover-black">로그인하러 가기</a></div>
+                    </div>
+                </div>
+
+	<div class="wpb_text_column wpb_content_element  vc_custom_1640839063023" >
+		<div class="wpb_wrapper">
+
+
+		</div>
+	</div>
+</div></div></div></div><div id="mainQuickMenu" data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid vc_row-no-padding" style="position: relative; box-sizing: border-box;"><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper"><div class="main-menu-wrap ">
+            <div class="container">
+                <div class="tab-group toggle">
+                    <div class="tab-list">
+	                    <div class="tab-list-inner">
+                            <div class="tab-list-cell icon-main-artguide-wrap"><a href="bookList.html" class="btn-tab-nav btn-main-menu-nav" target="_blank"" data-icon="icon-main-artguide"><span class="main-menu-icon"><span class="icon icon-main icon-main-artguide"></span></span><span class="main-menu-name">도서목록</span></a></div>
+                            <div class="tab-list-cell icon-main-artguide-wrap"><a href="bookList.html#hot" class="btn-tab-nav btn-main-menu-nav" target="_blank"" data-icon="icon-main-artguide"><span class="main-menu-icon"><span class="icon icon-main icon-main-artguide"></span></span><span class="main-menu-name">인기도서</span></a></div>                            
+                            <div class="tab-list-cell icon-main-artguide-wrap"><a href="bookList.html#new" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-artguide"><span class="main-menu-icon"><span class="icon icon-main icon-main-artguide"></span></span><span class="main-menu-name">신작도서</span></a></div>
+                            <div class="tab-list-cell icon-main-riss-wrap"><a href="board.html" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-riss"><span class="main-menu-icon"><span class="icon icon-main icon-main-riss"></span></span><span class="main-menu-name">공지사항</span></a></div>
+                            <div class="tab-list-cell icon-main-riss-wrap"><a href="board.html" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-riss"><span class="main-menu-icon"><span class="icon icon-main icon-main-riss"></span></span><span class="main-menu-name">소통마당</span></a></div>
+                            <div class="tab-list-cell icon-main-userinformation-wrap"><a href="login.html" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-userinformation"><span class="main-menu-icon"><span class="icon icon-main icon-main-userinformation"></span></span><span class="main-menu-name">로그인</span></a></div>
+                            <div class="tab-list-cell icon-main-userinformation-wrap"><a href="reset.html" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-userinformation"><span class="main-menu-icon"><span class="icon icon-main icon-main-userinformation"></span></span><span class="main-menu-name">계정찾기</span></a></div>
+                            <div class="tab-list-cell icon-main-userinformation-wrap"><a href="login.html" class="btn-tab-nav btn-main-menu-nav"" data-icon="icon-main-userinformation"><span class="main-menu-icon"><span class="icon icon-main icon-main-userinformation"></span></span><span class="main-menu-name">회원가입</span></a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+		</div></div></div></div><div class="vc_row-full-width vc_clearfix"></div><div data-vc-full-width="true" data-vc-full-width-init="false" class="vc_row wpb_row vc_row-fluid main-notice-time vc_custom_1642136452883 vc_row-has-fill"><div class="main-notice-time-01 wpb_column vc_column_container vc_col-sm-6"><div class="vc_column-inner"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element  vc_custom_1642136506586" >
+		<div class="wpb_wrapper">
+			            <div class="grid-layout-cell">
+                <div class="main-customer-card">
+                    <div class="main-customer-data main-customer-notice">
+                        <h4 class="con-title">공지사항</h4>
+                        <div>
+                            <div class="tab-group">
+                                <div class="tab-list">
+                                    <div class="tab-list-inner">
+                                        <div class="tab-list-cell">
+                                            <button type="button" class="btn-tab-nav btn-tab btn-tab-blue active mps-button"
+                                                    data-part="latest-board" data-blog="2"
+                                                    data-taxonomy="newsin"
+                                                    data-taxonomy_slug="center"
+                                                    data-url="community/news/"
+                                                    data-posts_per_page=7 data-image_size="thumbnail"
+                                                    data-board_type="list">공지사항</button>
+                                        </div>
+                                        <div class="tab-list-cell">
+                                            <button type="button" class="btn-tab-nav btn-tab btn-tab-blue mps-button"
+                                                    data-part="latest-board" data-blog="2"
+                                                    data-taxonomy="newsin"
+                                                    data-taxonomy_slug="center"
+                                                    data-category="notice"
+                                                    data-url="community/news/?cat=notice"
+                                                    data-posts_per_page=7 data-image_size="thumbnail"
+                                                    data-board_type="list">일반공지</button>
+<!--                                            <button type="button" class="btn-tab-nav btn-tab btn-tab-blue">--><!--</button>-->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-data">
+                                    <div class="tab-data-cell active">
+                                        <div class="-wrap"></div>
+                                    </div>
+                                    <div class="tab-data-cell">
+                                        <div class="notice-wrap"></div>
+                                    </div>
+                                    <div class="tab-data-cell">
+                                        <div class="db-notice-wrap"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="board.html" class="btn btn-outline-black btn-vsmall btn-round btn-list-top-more btn-hover-black board-more">더보기</a>
+                    </div>
+                </div>
+            </div>
+
+
+		</div>
+	</div>
+</div></div></div><div class="main-notice-time-02 wpb_column vc_column_container vc_col-sm-6"><div class="vc_column-inner"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element " >
+		<div class="wpb_wrapper">
+			            <div class="grid-layout-cell">
+                <div class="main-customer-card">
+                    <div class="main-customer-data main-customer-schedule">
+                        <h4 class="con-title">소통마당</h4>
+                        <div class="main-schedule-wrap"></div>
+                        <a href="board.html" class="btn btn-outline-black btn-vsmall btn-round btn-list-top-more btn-hover-black">더보기</a>
+                    </div>
+                </div>
+            </div>
+
+
+		</div>
+	</div>
+</div></div></div>
 </div>
+<div class="vc_row-full-width vc_clearfix"></div>
+<div data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid vc_custom_1642035393955 vc_row-no-padding" style="position: relative; left: -348.5px; box-sizing: border-box; width: 1897px;"><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner vc_custom_1641094181804"><div class="wpb_wrapper">        <div class="main-middle-banner type-1 ">
+            <div class="container">
+                <div class="main-middle-banner-group">
+                    <div class="main-middle-banner-title">현석이, 승준에게 말을걸다                                            </div>
+                    <div class="main-middle-banner-desc"><p>'이 달의 베스트 셀러!'<br />
+도서관에서는 다양한 주제를 선정하여 관련 자료를 추천하는 이달의 베스트 셀러를 선정합니다.</p>
+</div>
+                    <div class="main-middle-banner-btns"><a href="bookList.html" class="btn btn-outline-black btn-round">바로가기</a></div>
+                </div>
+            </div>
+            <div class="visual-wrap">
+                                    <div class="obj-1"></div>
+                                    <div class="obj-2"></div>
+                                    <div class="obj-3"></div>
+                                    <div class="obj-4"></div>
+                            </div>
+                            <div class="image square"></div>
+                    </div>
+		</div></div></div></div><div class="vc_row-full-width vc_clearfix"></div><div class="vc_row wpb_row vc_row-fluid vc_custom_1641306029683"><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">        <div class="vcc-title-content-box ">
+            <h3 class="con-title">인기대출도서</h3>
+                            <a href="bookList.html" class="btn btn-outline-black btn-vsmall btn-round btn-list-top-more btn-hover-black">더보기</a>
+                        <div>
+	            <div id="sr_resource" class="solars resource "><div class="solars-list-wrap gallery-popular-latest"><div class="grid-layout m-horizontal-swipe">
+    <div class="grid-layout-inner">
+                                    <div class="grid-layout-cell grid-6 " id="item-437790" data-id="437790">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" >
+                            <div class="thumb-obj">
+                                <img src="https://lib2.pusan.ac.kr/pyxis-api/attachments/biblio/thumbnails/23a84f64-07c5-488b-8bab-51981c0d12dd" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">난장이가 쏘아올린 작은공 :조세희 소설집</div></div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="grid-layout-cell grid-6 " id="item-100522981" data-id="100522981">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" >
+                            <div class="thumb-obj">
+                                <img src="https://lib2.pusan.ac.kr/pyxis-api/attachments/biblio/thumbnails/0ea33706-32f9-4e17-9a28-d80a2731eaa4" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">해커스 토익 기출 보카</div></div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="grid-layout-cell grid-6 " id="item-100773975" data-id="100773975">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" isbn="9788962819038">
+                            <div class="thumb-obj">
+                                <img src="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/assets/images/default/default_w_279X393.png" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">오픽노잼 : 스크립트 없이 오픽 쌉가능</div></div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="grid-layout-cell grid-6 " id="item-9214026" data-id="9214026">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" >
+                            <div class="thumb-obj">
+                                <img src="https://lib2.pusan.ac.kr/pyxis-api/attachments/biblio/thumbnails/e32cb97a-76cb-4a37-85d9-dcd5ab2e5701" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">채식주의자 :한강 연작소설</div></div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="grid-layout-cell grid-6 " id="item-100345238" data-id="100345238">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" >
+                            <div class="thumb-obj">
+                                <img src="https://lib2.pusan.ac.kr/pyxis-api/attachments/biblio/thumbnails/2851c65a-9be7-4b89-81df-2a54deec06fd" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">사피엔스</div></div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="grid-layout-cell grid-6 " id="item-91753124" data-id="91753124">
+                    <a href="bookList.html" class="basic-thumb-item">
+                        <!-- 이미지가 없을 경우 img태그 비노출 -->
+                        <div class="basic-book-thumb thumb-ratio-141 thumbnail" isbn="9788932471631">
+                            <div class="thumb-obj">
+                                <img src="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/assets/images/default/default_w_279X393.png" alt="">
+                            </div>
+                        </div>
+                        <div class="basic-thumb-item-info">
+                            <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">이기적 유전자 : 진화론의 새로운 패러다임</div></div>
+                        </div>
+                    </a>
+                </div>
+                        </div>
+</div>
+</div></div>
+            </div>
+        </div>
+		</div></div></div></div>
+<div class="vc_row wpb_row vc_row-fluid">
+    <div class="t-grid-1 wpb_column vc_column_container vc_col-sm-12">
+        <div class="vc_column-inner">
+            <div class="wpb_wrapper">
+                <div class="vcc-title-content-box ">
+                    <h3 class="con-title">최신도서</h3>
+                    <a href="bookList.html" class="btn btn-outline-black btn-vsmall btn-round btn-list-top-more btn-hover-black">더보기</a>
+                    <div>
+                        <div class="mps ">
+                            <div class="mps-list latest-news-go-cat">
+                                <div>
+                                    <div class="grid-layout m-horizontal-swipe">
+                                        <div class="grid-layout-inner">
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                    <div class="basic-book-thumb thumb-ratio-100">
+                                                        <div class="thumb-obj outline-gray">
+                                                            <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/02/5월-북큐.jpg" alt=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="basic-thumb-item-info">
+                                                        <div class="basic-thumb-item-title">
+                                                            <div class="text-overflow-mulityline-2">자기개발 할 결심</div>
+                                                        </div>
+                                                        <div class="basic-thumb-item-date">2024.04.30</div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                    <div class="basic-book-thumb thumb-ratio-100">
+                                                        <div class="thumb-obj outline-gray">
+                                                            <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/04/박준시인-초청강연-포스터-1.png" alt=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="basic-thumb-item-info">
+                                                        <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">쓰는 하루, 읽는 오늘</div></div>
+                                                        <div class="basic-thumb-item-date">2024.04.30</div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                    <div class="basic-book-thumb thumb-ratio-100">
+                                                        <div class="thumb-obj outline-gray">
+                                                            <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/02/AI-포스터.png" alt=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="basic-thumb-item-info">
+                                                        <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">나보다 똑똑한 AI?</div></div>
+                                                        <div class="basic-thumb-item-date">2024.04.19</div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                <div class="basic-book-thumb thumb-ratio-100">
+                                                    <div class="thumb-obj outline-gray">
+                                                        <img src="https://lib.pusan.ac.kr/wp-content/uploads/sites/2/2024/03/포스터-문학과함께봄.jpg" alt=""/>
+                                                    </div>
+                                                </div>
+                                                <div class="basic-thumb-item-info">
+                                                    <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">봄과 함께 봄</div></div>
+                                                    <div class="basic-thumb-item-date">2024.03.13</div>
+                                                </div>
+                                                </a>
+                                            </div>
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                <div class="basic-book-thumb thumb-ratio-100">
+                                                    <div class="thumb-obj outline-gray">
+                                                        <img src="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/assets/images/default/default_w_279X393.png" alt=""/>
+                                                    </div>
+                                                </div>
+                                                <div class="basic-thumb-item-info">
+                                                    <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">도서5</div></div>
+                                                    <div class="basic-thumb-item-date">YYYY.MM.DD</div>
+                                                </div>
+                                                </a>
+                                            </div>
+                                            <div class="grid-layout-cell grid-6 m-grid-2">
+                                                <a href="bookList.html" class="basic-thumb-item">
+                                                <div class="basic-book-thumb thumb-ratio-100">
+                                                    <div class="thumb-obj outline-gray">
+                                                        <img src="https://lib.pusan.ac.kr/wp-content/themes/pnul2022/assets/images/default/default_w_279X393.png" alt=""/>
+                                                    </div>
+                                                </div>
+                                                <div class="basic-thumb-item-info">
+                                                    <div class="basic-thumb-item-title"><div class="text-overflow-mulityline-2">도서6</div></div>
+                                                    <div class="basic-thumb-item-date">YYYY.MM.DD</div>
+                                                </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+		    </div>
+        </div>
+    </div>
+</div>
+        <div data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid vc_custom_1640871337693 vc_row-no-padding" style="position: relative; left: -348.5px; box-sizing: border-box; width: 1897px;"><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner vc_custom_1640871384617">
+            <div class="wpb_wrapper">
+            <div class="main-middle-banner type-2 ">
+            <div class="container">
+                <div class="main-middle-banner-group">
+                    <div class="main-middle-banner-title">Ikuzo시작합니다</div>
+                    <div class="main-middle-banner-desc"><p>연체되면 찾아갑니다</p>
+                    </div>
+                    <div class="main-middle-banner-btns"><a href="#" class="btn btn-outline-black btn-round">알아보진 말기</a></div>
+                </div>
+            </div>
+            <div class="visual-wrap">
+                                    <div class="obj-1"></div>
+                                    <div class="obj-2"></div>
+                            </div>
+                            <div class="image obj-3"></div>
+                    </div>
+		</div></div></div></div>
+        <div class="vc_row-full-width vc_clearfix"></div>
 
-<script>
-  // 글씨 크기 확대/축소 기능 (+ / - 버튼)
-  let currentFontSize = 17;
-  function changeFontSize(delta) {
-    currentFontSize += delta;
-    if (currentFontSize < 12) currentFontSize = 12;
-    if (currentFontSize > 28) currentFontSize = 28;
-    document.getElementById('news_body_area').style.fontSize = currentFontSize + 'px';
-  }
-</script>
+    </div>
+</section>
+<!-- //container -->
+<!-- footer -->
+<footer id="footer" class="footer-wrap">
+    <div class="container">
+        <div class="inner">
+            <button type="button" class="btn-page-top actived"><span class="material-icons">arrow_upward</span></button>
+            <div class="footer-menu">
+                <div class="footer-menu-inner">
+                    <div class="footer-menu-item">
+                        <button type="button" class="btn-footer-menu-nav">Need Help?<span class="material-icons">arrow_drop_up</span></button>
+                        <div class="footer-menu-wrap">
+                            <ul class="footer-menu-list">
+                                <li class="footer-menu-list-cell"><a href="board.html">공지사항</a></li>
+                                <li class="footer-menu-list-cell"><a href="board.html">게시판문의</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-menu-item">
+                        <button type="button" class="btn-footer-menu-nav">주요 정보기관 바로가기<span class="material-icons">arrow_drop_up</span></button>
+                        <div class="footer-menu-wrap">
+                            <ul class="footer-menu-list">
+                                <li class="footer-menu-list-cell"><a href="#">RISS(한국교육학술정보원)</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">국가전자도서관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">ScienceON</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">국립중앙도서관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">국회도서관</a></li>			                                                        
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-menu-item">
+                        <button type="button" class="btn-footer-menu-nav">Family Sites<span class="material-icons">arrow_drop_up</span></button>
+                        <div class="footer-menu-wrap">
+                            <ul class="footer-menu-list">
+                                <li class="footer-menu-list-cell"><a href="#">법학도서관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">의생명과학도서관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">나노생명과학도서관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">학생지원시스템</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">디콜렉션(dCollection)</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">기증/기부 사이트</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">외국학술지지원센터(FRIC)</a></li>
+                            </ul>
+                            <ul class="footer-menu-list">
+                                <li class="footer-menu-list-cell"><a href="#">과학SF창작플랫폼</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">부산대학교</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">부산대학교 기록관</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">북토크</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">PNU Scholar</a></li>
+                                <li class="footer-menu-list-cell"><a href="#">도서관자치위원회</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+	                        <div class="footer-logo">이달의 책</div>
+                <div class="footer-address">(04038) 서울특별시 마포구 양화로 122 LAB7빌딩 3층, 4층<br>Tel. 02-2231-6412</div>
+                <div class="footer-copy">© 2024 Book fo the Months Acroncampus. All Rights Reserved.</div>
+
+            <div class="footer-global-menu">
+                <div class="menu-cell"><a href="#" class="point">개인정보처리방침</a></div>
+                <div class="menu-cell"><a href="#" class="">이메일무단수집거부</a></div>
+                <div class="menu-cell"><a href="#" class="">도서관 새소식</a></div>
+            </div>
+            <div class="footer-sns-menu">
+                <a href="#" class="btn-footer-sns-nav instargram">인스타그램 바로가기</a>
+                <a href="#" class="btn-footer-sns-nav youtube">유투브 바로가기</a>
+                <a href="#" class="btn-footer-sns-nav facebook">페이스북 바로가기</a>
+                <a href="#" class="btn-footer-sns-nav blog">북토크 바로가기</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- //footer -->
+<!-- front js -->
+<script src='https://lib.pusan.ac.kr/wp-content/plugins/authority-book/assets/js/swiper-bundle.min.js?ver=1.2' id='swiper-js'></script>
+<script src='https://lib.pusan.ac.kr/wp-content/themes/pnul2022/extend/design/assets/js/common.js?ver=1.0.0' id='design-common-js'></script>
 </body>
 </html>
